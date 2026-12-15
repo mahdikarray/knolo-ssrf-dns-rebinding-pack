@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "license": "Apache-2.0",
+  "overrides": [],
+  "confirmations": [],
+  "images": [
+    {
+      "scope": "files",
+      "sha256": "ac00cf9ba3bfea3e4d13d7f7b583cc8a10dbc1d857c4b2a276916c58f2021f55",
+      "stateRoot": "sha256-64e158a84690c9b99121f606bc46557774801329c27593a94aaeaa00de2b7740",
+      "bytes": 10067,
+      "chunks": 8,
+      "path": "C:\\Users\\Mahdi karray\\.gemini\\antigravity\\scratch\\knolo-ssrf-dns-rebinding-pack\\pack\\edition-b\\files.v5"
+    }
+  ],
+  "findings": []
+}

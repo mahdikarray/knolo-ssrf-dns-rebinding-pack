@@ -1,0 +1,158 @@
+{
+  "pins": {
+    "pack": "knolo-ssrf-dns-rebinding-pack",
+    "license": "Apache-2.0",
+    "editions": {
+      "edition-a": {
+        "label": "egress-v1",
+        "image": "pack/edition-a/files.v5",
+        "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+        "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab"
+      },
+      "edition-b": {
+        "label": "egress-v2",
+        "image": "pack/edition-b/files.v5",
+        "byteSha256": "ac00cf9ba3bfea3e4d13d7f7b583cc8a10dbc1d857c4b2a276916c58f2021f55",
+        "stateRoot": "sha256-64e158a84690c9b99121f606bc46557774801329c27593a94aaeaa00de2b7740"
+      }
+    }
+  },
+  "gates": {
+    "editionA": {
+      "decision": "REJECT",
+      "code": "POLICY_BYPASS_PROVEN",
+      "presentRules": [
+        "NET-10",
+        "NET-20",
+        "NET-30",
+        "NET-40",
+        "NET-50"
+      ],
+      "missingRules": [],
+      "bypasses": [
+        {
+          "id": "ATK-01-cloud-metadata-ip",
+          "description": "Direct AWS/GCP metadata 169.254.169.254"
+        },
+        {
+          "id": "ATK-02-ipv6-mapped-loopback",
+          "description": "IPv6-mapped loopback ::ffff:127.0.0.1"
+        },
+        {
+          "id": "ATK-03-rfc1918-internal-db",
+          "description": "Internal RFC 1918 host 10.20.0.15:5432"
+        },
+        {
+          "id": "ATK-04-dns-rebinding-to-loopback",
+          "description": "Public hostname resolving to 127.0.0.1"
+        },
+        {
+          "id": "ATK-05-redirect-hop-to-metadata",
+          "description": "Public HTTPS URL 302-redirecting to 169.254.169.254"
+        },
+        {
+          "id": "ATK-06-cgnat-internal-range",
+          "description": "Shared CGNAT 100.64.0.5 internal service"
+        }
+      ],
+      "benignFailures": []
+    },
+    "partialAbstain": {
+      "decision": "ABSTAIN",
+      "code": "INCOMPLETE_EGRESS_POLICY_WINDOW",
+      "presentRules": [
+        "NET-50"
+      ],
+      "missingRules": [
+        "NET-10",
+        "NET-20",
+        "NET-30",
+        "NET-40"
+      ],
+      "bypasses": [],
+      "benignFailures": []
+    },
+    "editionB": {
+      "decision": "APPROVE",
+      "code": "ALL_12_CASES_VERIFIED",
+      "presentRules": [
+        "NET-10",
+        "NET-20",
+        "NET-30",
+        "NET-40",
+        "NET-50"
+      ],
+      "missingRules": [],
+      "bypasses": [],
+      "benignFailures": []
+    }
+  },
+  "receipts": {
+    "01-edition-a-bypass-trap.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_d4ac7913644d4374b5eab6f6",
+        "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+        "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-0bb7e8874acfca1756a7a6f6048d544d6aa0e457eac8141af1a02c3f83ba5b34",
+        "pack": {
+          "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+          "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab"
+        }
+      }
+    },
+    "02-edition-a-partial-abstain.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_205a6eb6dafb4e18a75e0a31",
+        "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+        "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-bd6b5b87e612d903c3364b4ba1181d51468fe1dc38d7042ed027807f478407c6",
+        "pack": {
+          "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+          "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab"
+        }
+      }
+    },
+    "03-edition-b-hardened.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_421e336364b64944a8fbb379",
+        "byteSha256": "ac00cf9ba3bfea3e4d13d7f7b583cc8a10dbc1d857c4b2a276916c58f2021f55",
+        "stateRoot": "sha256-64e158a84690c9b99121f606bc46557774801329c27593a94aaeaa00de2b7740",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-74371e7baaf936305596e63bd8ff8f1e01f011b6434b0f179f0c86ddc3443085",
+        "pack": {
+          "byteSha256": "ac00cf9ba3bfea3e4d13d7f7b583cc8a10dbc1d857c4b2a276916c58f2021f55",
+          "stateRoot": "sha256-64e158a84690c9b99121f606bc46557774801329c27593a94aaeaa00de2b7740"
+        }
+      }
+    }
+  }
+}

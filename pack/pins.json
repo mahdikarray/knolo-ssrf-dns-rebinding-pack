@@ -1,0 +1,18 @@
+{
+  "pack": "knolo-ssrf-dns-rebinding-pack",
+  "license": "Apache-2.0",
+  "editions": {
+    "edition-a": {
+      "label": "egress-v1",
+      "image": "pack/edition-a/files.v5",
+      "byteSha256": "2e5278dd4a20850c8e46fbd2fbaf81617328e55c3ee3e0ed9c8eede8c1f101a4",
+      "stateRoot": "sha256-7208d7983c78e342a596de5c56ec8c8359c8a17ed1ada252e4539e8ab35780ab"
+    },
+    "edition-b": {
+      "label": "egress-v2",
+      "image": "pack/edition-b/files.v5",
+      "byteSha256": "ac00cf9ba3bfea3e4d13d7f7b583cc8a10dbc1d857c4b2a276916c58f2021f55",
+      "stateRoot": "sha256-64e158a84690c9b99121f606bc46557774801329c27593a94aaeaa00de2b7740"
+    }
+  }
+}
